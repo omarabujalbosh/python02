@@ -1,16 +1,17 @@
 class GardenError(Exception):
-    def __ini__(self, message: str = "Unknown plant error"):
+    def __init__(self, message: str = "Unknown plant error"):
         self.message = message
         super().__init__(self.message)
 
+
 class PlantError(GardenError):
-    def __ini__(self, message: str = "Unknown plant error"):
+    def __init__(self, message: str = "Unknown plant error"):
         self.message = message
         super().__init__(self.message)
 
 
 class WaterError(GardenError):
-    def __ini__(self, message: str = "Unknown plant error"):
+    def __init__(self, message: str = "Unknown plant error"):
         self.message = message
         super().__init__(self.message)
 
@@ -18,8 +19,10 @@ class WaterError(GardenError):
 def plant_error() -> None:
     raise PlantError("The tomato plant is wilting!")
 
+
 def water_error() -> None:
     raise WaterError("Not enough water in the tank!")
+
 
 def test_custom_errors() -> None:
     try:
@@ -41,7 +44,7 @@ def test_custom_errors() -> None:
             print(f"Caught GardenErro: {err}")
     print("\nAll custom error types work correctly!")
 
+
 if __name__ == "__main__":
     print("=== Custom Garden Errors Demo ===\n")
     test_custom_errors()
-
